@@ -1,0 +1,15 @@
+services:
+  kasm:
+    image: kasmweb/desktop:1.16.0
+    container_name: kasm_desktop
+    shm_size: "512m"
+    ports:
+      - "6901:6901"
+    environment:
+      - VNC_PW=password
+    volumes:
+    - kasm-home:/home/kasm-user
+    restart: unless-stopped
+
+volumes:
+  kasm-home:
